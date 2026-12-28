@@ -1,25 +1,39 @@
-# Redis Integration in ASP.NET API
+# RedisCache
 
-### Introduction
+Shopping basket API in ASP.NET Core 8 that uses Redis as its data store, through `IDistributedCache`. This is a study project.
 
-This API integrates Redis as a caching solution to improve performance by reducing the number of database queries and speeding up data retrieval. The API is built using ASP.NET Core and follows a layered architecture.
+## Endpoints
 
-Redis is an in-memory key-value store that can be used for various purposes such as caching, session management, and real-time data streaming.
+| Method | Route | Description |
+| --- | --- | --- |
+| `GET` | `/api/Basket/{userName}` | Returns the user's basket, or an empty one |
+| `POST` | `/api/Basket` | Creates or replaces a basket |
+| `DELETE` | `/api/Basket/{userName}` | Deletes the basket |
 
-### Features
+Each basket is stored as JSON under the user name. The total price is calculated from the items.
 
-+ Data Caching: Reduce the load on the database by storing frequently accessed data in Redis.
-+ Session Management: Persist user session data efficiently.
-+ High Performance: Handle high volumes of data with low-latency responses.
-+ Scalability: Redis offers distributed and scalable caching capabilities.
+## Running locally
 
-### Prerequisites
+You need the .NET 8 SDK and Docker.
 
-+ .NET SDK (= 8.0)
-+ Redis server (can be local or hosted, e.g., Redis Cloud, Docker, etc.)
-
-### Installing Redis on Docker (optional)
-To run Redis in a Docker container, execute:
-```
+```bash
 docker run -d -p 6379:6379 redis
+dotnet run --project RedisCache --launch-profile http
 ```
+
+Then open `http://localhost:5094/swagger`. The Redis address is set in `RedisCache/appsettings.json`.
+
+## Example
+
+```json
+{
+  "userName": "alejandro",
+  "items": [
+    { "productId": "1", "productName": "Keyboard", "price": 150.0, "quantity": 2 }
+  ]
+}
+```
+
+## Stack
+
+.NET 8, ASP.NET Core Web API, Redis (StackExchange.Redis), Swagger
